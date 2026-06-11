@@ -21,6 +21,14 @@ A Codex skill and Level 3 harness for A-share 6-24 month forward-looking stock r
 - Apply product matrix, BOM value capture, customer evidence tiers, substitution hedge, and confidence caps consistently across the whole stock pool.
 - Output research priority/watchlist artifacts only; no buy/sell/hold advice, target prices, position sizing, or trade execution.
 
+## How to use in Codex
+
+Paste this prompt into Codex:
+
+```text
+/goal 使用 serenity-a-share-chokepoint，请完整跑一次“预测未来6-24个月热点方向，筛选A股二三四阶 chokepoint 研究候选”的流程，要求 scheme-first、public-evidence-first、multi-agent debate、dependency DAG、全股票池一致重筛，输出 Markdown/HTML/CSV 报告并自测到通过。只输出研究优先级，不构成投资建议。如果发现 skill、harness、报告模板或校验规则不足以保证上述流程，请先修改 skill/harness，再重新运行，并说明修改点。
+```
+
 ## Run tests
 
 ```bash

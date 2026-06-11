@@ -1,0 +1,58 @@
+artifacts:
+  - artifact_id: BRANCH-PLAN-001
+    artifact_type: branch_plan
+    selected_branch_ids: [BR-001]
+    rejected_branch_reasons: []
+    source_questions:
+      - branch_id: BR-001
+        questions:
+          - Which public sources prove the rack scheme and chokepoint requirements
+    branch_budgets:
+      BR-001:
+        max_schemes: 2
+        max_chokepoints: 4
+        max_companies: 6
+        required_source_authority_rank: A0-A2 preferred
+  - artifact_id: BR-001-SELECTED
+    artifact_type: branch_card
+    branch_id: BR-001
+    theme: AI rack infrastructure
+    time_window: 6-24 months
+    named_downstream_scheme:
+      name: GB200 NVL72 rack
+    scheme_public_sources: [SRC-SCHEME-001-1]
+    selected_reason: [Named scheme has public architecture placeholder]
+    rejected_reason_if_not_selected: []
+    max_depth_budget:
+      max_schemes: 2
+      max_chokepoints: 4
+      max_companies: 6
+    status: selected
+    confidence_cap: medium
+handoff_packets:
+  - handoff_id: H-BRANCH-001
+    from_agent: agent_3_5
+    to_agent: agent_1
+    intent: branch_selection_to_deep_dive
+    stage: stage_2_chokepoint
+    input_artifact_ids: [branch_card]
+    artifact_summary: Branch selected for deep dive
+    claims: []
+    source_backed_facts: [Selected BR-001]
+    inferences_from_facts: []
+    prior_knowledge_hypotheses: []
+    open_questions: ["Which chokepoints matter?"]
+    known_gaps: []
+    required_next_action: Continue scheme-first deep dive
+    confidence_cap: medium
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Downstream artifacts carry BR-001]
+    payload:
+      selected_branch_ids: [BR-001]
+      rejected_branch_reasons: []
+      source_questions:
+        - branch_id: BR-001
+          questions:
+          - Which public sources prove the rack scheme and chokepoint requirements
+      branch_budgets:
+        BR-001: {max_companies: 6}

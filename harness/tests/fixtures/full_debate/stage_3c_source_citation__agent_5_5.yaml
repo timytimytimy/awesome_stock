@@ -1,0 +1,40 @@
+artifacts:
+  - artifact_id: LEDGER-001
+    artifact_type: evidence_ledger
+    branch_id: BR-001
+    ledger_entries:
+      - claim_id: CLAIM-SCHEME-001
+        branch_id: BR-001
+        company: ''
+        claim_text: GB200 NVL72 is a named downstream scheme
+        claim_type: source_backed_fact
+        source_id: SRC-SCHEME-001-1
+        source_authority_rank: A1
+        quote_or_table_field: official architecture placeholder names GB200 NVL72
+        url_or_path: https://example.com/nvidia-gb200
+        retrieved_at: '2026-06-04'
+        supports: [scheme_link]
+        confidence_before_audit: medium
+        confidence_after_audit: pending
+        auditor_notes: []
+      - claim_id: CLAIM-CHOKE-001
+        branch_id: BR-001
+        company: Example Cooling Co
+        claim_text: CDU qualification may be a second-order chokepoint
+        claim_type: inference_from_fact
+        source_id: SRC-SCHEME-001-1
+        source_authority_rank: A1
+        quote_or_table_field: higher rack density implies cooling requirement in scheme card
+        url_or_path: https://example.com/nvidia-gb200
+        retrieved_at: '2026-06-04'
+        supports: [chokepoint_link]
+        confidence_before_audit: medium
+        confidence_after_audit: pending
+        auditor_notes: []
+  - artifact_id: SOURCE-DIGEST-001
+    artifact_type: source_digest
+    branch_id: BR-001
+    top_5_source_backed_facts: [GB200 NVL72 named scheme placeholder]
+    top_5_gaps: [Need customer qualification evidence]
+    do_not_carry_forward: [KOL-only claims]
+handoff_packets: []

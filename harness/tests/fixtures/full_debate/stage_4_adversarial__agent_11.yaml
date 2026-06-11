@@ -1,0 +1,6 @@
+artifacts:
+  - artifact_id: FIN-001
+    artifact_type: financial_governance
+    branch_id: BR-001
+    summary: Financial quality requires cash conversion and revenue linkage checks.
+handoff_packets: []

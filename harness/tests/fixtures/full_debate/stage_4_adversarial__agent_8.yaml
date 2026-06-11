@@ -1,0 +1,6 @@
+artifacts:
+  - artifact_id: ALT-001
+    artifact_type: alternative_route
+    branch_id: BR-001
+    summary: Lower-density designs and second sources may reduce CDU scarcity.
+handoff_packets: []

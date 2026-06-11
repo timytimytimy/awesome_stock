@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": [
+    "branch_id",
+    "accepted_downgrades",
+    "unresolved_disputes"
+  ],
+  "properties": {
+    "branch_id": {
+      "type": "string"
+    },
+    "accepted_downgrades": {
+      "type": "array"
+    },
+    "rebuttals_with_sources": {
+      "type": "array"
+    },
+    "unresolved_disputes": {
+      "type": "array"
+    },
+    "new_kill_criteria": {
+      "type": "array"
+    }
+  }
+}

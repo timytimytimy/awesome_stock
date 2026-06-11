@@ -1,0 +1,13 @@
+# 研究分析，不构成投资建议。
+run_id: string
+handoff_events:
+  - time: string
+    handoff_id: string
+    from_agent: string
+    to_agent: string
+    intent: string
+    status: accepted|rejected|repair_requested
+    reason: string
+    confidence_cap: string
+    repair_requested:
+      - string

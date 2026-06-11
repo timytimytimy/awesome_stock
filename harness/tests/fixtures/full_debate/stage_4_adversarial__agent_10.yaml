@@ -1,0 +1,6 @@
+artifacts:
+  - artifact_id: MARKET-001
+    artifact_type: market_crowding
+    branch_id: BR-001
+    summary: Narrative may be partially priced; hidden second-order angle still requires evidence.
+handoff_packets: []

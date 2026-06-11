@@ -1,0 +1,46 @@
+artifacts:
+  - artifact_id: PROD-001
+    artifact_type: company_product_card
+    branch_id: BR-001
+    company: Example Cooling Co
+    ticker: 000001.SZ
+    actual_product: CDU product line placeholder
+    product_sources:
+      - title: Example Cooling product brochure placeholder
+        url_or_path: https://example.com/cdu
+        date: '2026-01-01'
+        type: product_brochure
+    mapped_downstream_scheme: GB200 NVL72 rack
+    mapped_subsystem_bom_process_item: CDU
+    maturity: qualification
+    customer_order_certification_evidence: [qualification placeholder]
+    capacity_yield_price_evidence: [capacity placeholder]
+    revenue_linkage: not yet disclosed
+    source_backed_facts: [Company brochure placeholder lists CDU]
+    inferences_from_facts: [CDU may map to rack cooling subsystem]
+    prior_knowledge_hypotheses: []
+    product_fit_confidence: medium
+    evidence_gaps: [Need named customer/order evidence]
+handoff_packets:
+  - handoff_id: H006
+    from_agent: agent_5
+    to_agent: agent_1
+    intent: constructive_case_to_citation
+    stage: stage_3c_source_citation
+    input_artifact_ids: [branch_card, scheme_card, chokepoint_card, company_product_card]
+    artifact_summary: Constructive claims require citation ledger
+    claims: []
+    source_backed_facts: [Company brochure placeholder lists CDU]
+    inferences_from_facts: [CDU may map to rack cooling subsystem]
+    prior_knowledge_hypotheses: []
+    open_questions: ["Can sources support product link?"]
+    known_gaps: [Need primary source quote]
+    required_next_action: Build evidence ledger
+    confidence_cap: medium
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Agent 5.5 returns evidence ledger]
+    payload:
+      branch_id: BR-001
+      claim_ids: [CLAIM-SCHEME-001, CLAIM-CHOKE-001, CLAIM-POOL-001]
+      required_source_authority_rank: A0-A2 preferred
+      source_questions: [product link, scheme link, chokepoint link]

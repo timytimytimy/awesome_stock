@@ -1,0 +1,15 @@
+# 研究分析，不构成投资建议。
+issue: string
+bull_case: string
+bear_attack: string
+alternative_route: string
+evidence_auditor_verdict: string
+financial_governance_flags:
+  - string
+market_crowding_flags:
+  - string
+arbiter_verdict: validated|inferred|hypothesis_only|concept_only|rejected
+confidence: low|medium|high
+confidence_cap_reason: string
+next_evidence_needed:
+  - string

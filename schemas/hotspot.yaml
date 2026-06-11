@@ -1,0 +1,14 @@
+# 研究分析，不构成投资建议。
+theme: string
+time_window: 6-24 months
+catalysts:
+  - string
+named_downstream_schemes:
+  - name: string
+    owner_or_customer: string
+    why_old_architecture_may_fail: string
+    public_sources_to_check:
+      - string
+confidence: hypothesis|medium|high
+stale_theme_triggers:
+  - string

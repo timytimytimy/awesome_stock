@@ -1,0 +1,28 @@
+artifacts:
+  - artifact_id: COMPLIANCE-001
+    artifact_type: compliance_audit
+    compliance_status: pass
+    banned_language_found: []
+    required_edits: []
+    investment_boundary_checks:
+      disclaimer_present: true
+      no_buy_sell_hold_advice: true
+      no_target_price: true
+      no_position_sizing: true
+      no_guaranteed_return: true
+      kol_not_used_as_evidence: true
+  - artifact_id: REPORT-001-COMPLIANT
+    artifact_type: final_report
+    disclaimer: 研究分析，不构成投资建议。
+    accepted_artifact_ids: [BR-001-SELECTED, SCHEME-001, CHOKE-001, PROD-001, LEDGER-001, BEAR-001, ALT-001, AUDIT-001, MARKET-001, FIN-001, RESPONSE-001, COMPLIANCE-001]
+    referenced_claim_ids: [CLAIM-SCHEME-001, CLAIM-CHOKE-001, CLAIM-POOL-001]
+    content: |
+      研究分析，不构成投资建议。
+      Branch: BR-001.
+      Named downstream scheme: GB200 NVL72 rack.
+      Chokepoint: inferred CDU qualification bottleneck.
+      Bear: timing and qualification risk.
+      Alternative: lower-density design and second sources.
+      Evidence: medium, capped as inferred chokepoint.
+      Kill criteria: no customer qualification within 12 months.
+handoff_packets: []

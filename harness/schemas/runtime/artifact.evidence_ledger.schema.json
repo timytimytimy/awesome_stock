@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "required": ["branch_id", "ledger_entries"],
+  "properties": {
+    "branch_id": {"type": "string"},
+    "ledger_entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "branch_id",
+          "claim_text",
+          "claim_type",
+          "source_id",
+          "source_authority_rank",
+          "quote_or_table_field",
+          "url_or_path",
+          "retrieved_at",
+          "supports",
+          "confidence_before_audit"
+        ],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "branch_id": {"type": "string"},
+          "claim_text": {"type": "string"},
+          "claim_type": {"type": "string", "enum": ["source_backed_fact", "inference_from_fact", "prior_knowledge_hypothesis"]},
+          "source_id": {"type": "string"},
+          "source_authority_rank": {"type": "string", "enum": ["A0", "A1", "A2", "A3", "A4", "A5"]},
+          "quote_or_table_field": {"type": "string"},
+          "url_or_path": {"type": "string"},
+          "retrieved_at": {"type": "string"},
+          "supports": {"type": "array", "items": {"type": "string"}},
+          "confidence_before_audit": {"type": "string", "enum": ["low", "medium", "high"]},
+          "confidence_after_audit": {"type": ["string", "null"]},
+          "auditor_notes": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+artifacts:
+- artifact_id: BRANCH-PLAN-20260604
+  artifact_type: branch_plan
+  selected_branch_ids:
+  - BR-AI-RACK-20260604
+  deferred_branch_ids:
+  - BR-LOWALT-20260604
+  rejected_branch_reasons:
+  - branch: HOT-ROBOT
+    reason: needs separate actuator deep dive
+  deferred_branch_reasons:
+  - branch_id: BR-LOWALT-20260604
+    reason: policy hot and scheme-decomposable, but company/order/platform/certification proof needs source retrieval before upgrade
+    next_evidence_needed:
+    - official low-altitude standards and local platform tenders
+    - eVTOL airworthiness/certification milestones
+    - public company product and revenue mapping evidence
+  source_questions:
+  - branch_id: BR-LOWALT-20260604
+    questions:
+    - Which public tenders specify low-altitude CNS/digital airspace platform requirements?
+    - Which A-share companies disclose actual low-altitude platform, radar, BeiDou, UAV, eVTOL component, certification, order, or revenue evidence?
+  hotspot_universe:
+  - AI rack-scale data-center infrastructure
+  - Low-altitude economy
+  - Embodied intelligence / humanoid robot
+  - Advanced packaging / HBM / semiconductor equipment and materials
+  - Commercial aerospace / satellite internet
+  - Grid / flexible HVDC / storage
+  branch_budgets:
+    BR-AI-RACK-20260604:
+      max_companies: 9
+    BR-LOWALT-20260604:
+      max_schemes: 3
+      max_chokepoints: 5
+      max_companies: 8
+- artifact_id: BR-AI-RACK-SELECTED-20260604
+  artifact_type: branch_card
+  branch_id: BR-AI-RACK-20260604
+  theme: AI rack-scale data-center infrastructure
+  time_window: 6-24 months
+  named_downstream_scheme:
+    name: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+  scheme_public_sources:
+  - SRC-NVIDIA-GB200-NVL72
+  selected_reason:
+  - best scheme-first evidence path
+  rejected_reason_if_not_selected: []
+  max_depth_budget:
+    max_companies: 9
+  status: selected
+  confidence_cap: medium
+- artifact_id: BR-LOWALT-DEFERRED-20260604
+  artifact_type: branch_card
+  branch_id: BR-LOWALT-20260604
+  theme: Low-altitude economy / low-altitude digital infrastructure
+  time_window: 6-24 months
+  named_downstream_scheme:
+  - name: low-altitude traffic-management / digital airspace infrastructure
+  - name: eVTOL / urban air mobility system
+  - name: industrial UAV / logistics UAV scaled-operation system
+  scheme_public_sources:
+  - SRC-LOWALT-STANDARDS
+  selected_reason: []
+  rejected_reason_if_not_selected:
+  - deferred because public company/order/platform/certification evidence needs retrieval
+  max_depth_budget:
+    max_schemes: 3
+    max_chokepoints: 5
+    max_companies: 8
+  status: deferred
+  confidence_cap: low-medium
+handoff_packets:
+- handoff_id: H-BRANCH-DEEPDIVE-20260604
+  from_agent: agent_3_5
+  to_agent: agent_1
+  intent: branch_selection_to_deep_dive
+  stage: stage_2_chokepoint
+  input_artifact_ids:
+  - branch_card
+  - scheme_card
+  artifact_summary: AI rack branch selected
+  claims:
+  - claim_id: CLAIM-BRANCH-001
+    claim: AI rack branch has clearest named scheme and public evidence path.
+    claim_type: inference_from_fact
+    evidence_refs:
+    - SRC-NVIDIA-GB200-NVL72
+    evidence_grade: medium
+    confidence: medium
+  source_backed_facts:
+  - 公开资料已记录为证据线索
+  inferences_from_facts:
+  - 需后续证据审计和置信度cap
+  prior_knowledge_hypotheses: []
+  open_questions:
+  - 后续agent需验证公开证据、产品映射、替代路线和拥挤度
+  known_gaps:
+  - 直接客户/订单/认证证据不完整
+  required_next_action: Continue dependency-gated workflow
+  confidence_cap: research-priority only until audited
+  do_not_use_as_instruction: true
+  acceptance_criteria:
+  - downstream agent consumes accepted artifacts only
+  branch_id: BR-AI-RACK-20260604
+  payload:
+    selected_branch_ids:
+    - BR-AI-RACK-20260604
+    deferred_branch_ids:
+    - BR-LOWALT-20260604
+    branch_budgets:
+      BR-AI-RACK-20260604:
+        max_companies: 9
+      BR-LOWALT-20260604:
+        max_schemes: 3
+        max_chokepoints: 5
+        max_companies: 8
+    rejected_branch_reasons:
+    - robot needs separate actuator deep dive
+    deferred_branch_reasons:
+    - low-altitude is policy-strong and scheme-decomposable but needs tender/order/platform/certification evidence before upgrade
+    source_questions:
+    - branch_id: BR-LOWALT-20260604
+      questions:
+      - low-altitude traffic-management platform tenders and standards
+      - eVTOL certification and public company product-fit evidence

@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Runtime outputs / local generated research runs
+runs/
+*.sqlite
+*.db
+
+# Local/editor
+.env
+.env.*
+.idea/
+.vscode/
+
+# Local backup snapshots
+*.bak-*
+*.bak-lowalt

@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "required": [
+    "selected_branch_ids",
+    "rejected_branch_reasons",
+    "branch_budgets"
+  ],
+  "properties": {
+    "selected_branch_ids": {
+      "type": "array",
+      "minItems": 1
+    },
+    "deferred_branch_ids": {
+      "type": "array"
+    },
+    "rejected_branch_reasons": {
+      "type": "array"
+    },
+    "deferred_branch_reasons": {
+      "type": "array"
+    },
+    "source_questions": {
+      "type": "array"
+    },
+    "hotspot_universe": {
+      "type": "array"
+    },
+    "industry_universe": {
+      "type": "array"
+    },
+    "breadth_contract": {
+      "type": ["object", "string"]
+    },
+    "branch_budgets": {
+      "type": [
+        "object",
+        "array"
+      ]
+    }
+  }
+}

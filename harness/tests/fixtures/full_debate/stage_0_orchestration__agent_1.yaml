@@ -1,0 +1,49 @@
+artifacts:
+  - artifact_id: PLAN-001
+    artifact_type: orchestration_plan
+    content:
+      user_objective: full debate fixture
+      mode: full_debate
+handoff_packets:
+  - handoff_id: H001
+    from_agent: agent_1
+    to_agent: agent_3
+    intent: scope_to_scheme
+    stage: stage_1_breadth_scout
+    input_artifact_ids: []
+    artifact_summary: Scope for scheme research
+    claims: []
+    source_backed_facts: []
+    inferences_from_facts: []
+    prior_knowledge_hypotheses: [AI infra may require named scheme research]
+    open_questions: ["Which named downstream scheme matters?"]
+    known_gaps: [No public source checked yet]
+    required_next_action: Research named downstream scheme
+    confidence_cap: <=55 until public sources exist
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Agent 3 returns scheme card]
+    payload:
+      user_objective: full debate fixture
+      scope: AI infrastructure
+      required_public_source_depth: official docs first
+  - handoff_id: H002
+    from_agent: agent_1
+    to_agent: agent_2
+    intent: scope_to_hotspot
+    stage: stage_1_breadth_scout
+    input_artifact_ids: []
+    artifact_summary: Scope for hotspot research
+    claims: []
+    source_backed_facts: []
+    inferences_from_facts: []
+    prior_knowledge_hypotheses: [AI infrastructure may have 6-24 month catalysts]
+    open_questions: ["What catalysts matter?"]
+    known_gaps: [Need public roadmap checks]
+    required_next_action: Scout hotspots
+    confidence_cap: hypothesis only
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Agent 2 returns hotspot cards]
+    payload:
+      user_objective: full debate fixture
+      scope: AI infrastructure
+      time_window: 6-24 months

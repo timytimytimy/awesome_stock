@@ -1,0 +1,116 @@
+artifacts:
+- artifact_id: PROD-AI-RACK-20260604
+  artifact_type: company_product_card
+  branch_id: BR-AI-RACK-20260604
+  company: AI rack chokepoint A-share candidate basket
+  ticker: basket:300308/300502/300394/300476/002463/600183/002837/300499/301018
+  actual_product:
+  - 'optical modules/components: 中际旭创, 新易盛, 天孚通信'
+  - 'high-speed PCB/CCL: 胜宏科技, 沪电股份, 生益科技'
+  - 'liquid cooling: 英维克, 高澜股份, 申菱环境'
+  product_sources:
+  - source_id: SRC-COMPANY-FILINGS-OPTICAL
+    title: CNINFO/company filing leads for optical candidates
+    url_or_path: https://www.cninfo.com.cn/
+    authority_rank: A1
+  - source_id: SRC-COMPANY-FILINGS-PCB
+    title: CNINFO/company filing leads for PCB/CCL candidates
+    url_or_path: https://www.cninfo.com.cn/
+    authority_rank: A1
+  - source_id: SRC-COMPANY-FILINGS-COOLING
+    title: CNINFO/company filing leads for cooling candidates
+    url_or_path: https://www.cninfo.com.cn/
+    authority_rank: A1
+  mapped_downstream_scheme: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+  mapped_subsystem_bom_process_item:
+    optical:
+    - 中际旭创
+    - 新易盛
+    - 天孚通信
+    pcb_ccl:
+    - 胜宏科技
+    - 沪电股份
+    - 生益科技
+    liquid_cooling:
+    - 英维克
+    - 高澜股份
+    - 申菱环境
+  maturity: mixed; optical and PCB/CCL stronger public product fit; liquid cooling needs more proof
+  customer_order_certification_evidence:
+  - direct named customer/order proof incomplete
+  capacity_yield_price_evidence:
+  - capacity/yield evidence needs filing extraction
+  revenue_linkage: mixed and company-specific
+  source_backed_facts:
+  - public disclosures identify relevant product categories
+  inferences_from_facts:
+  - product categories map to scheme-derived nodes with different confidence levels
+  prior_knowledge_hypotheses:
+  - market may already price leading optical names
+  product_fit_confidence: medium for optical/PCB, low-medium for liquid cooling
+  evidence_gaps:
+  - exact filing quotes
+  - direct customer/order evidence
+  - valuation/crowding checks
+handoff_packets:
+- handoff_id: H-PRODUCT-TO-CITATION-20260604
+  from_agent: agent_5
+  to_agent: agent_1
+  intent: constructive_case_to_citation
+  stage: stage_3c_source_citation
+  input_artifact_ids:
+  - branch_card
+  - scheme_card
+  - chokepoint_card
+  - company_product_card
+  artifact_summary: Product mapping ready for evidence ledger
+  claims:
+  - claim_id: CLAIM-PRODUCT-OPTICAL-001
+    claim: Optical candidates map to optical node.
+    claim_type: inference_from_fact
+    evidence_refs:
+    - SRC-COMPANY-FILINGS-OPTICAL
+    evidence_grade: medium
+    confidence: medium
+  - claim_id: CLAIM-PRODUCT-PCB-001
+    claim: PCB/CCL candidates map to high-speed PCB/CCL nodes.
+    claim_type: inference_from_fact
+    evidence_refs:
+    - SRC-COMPANY-FILINGS-PCB
+    evidence_grade: medium
+    confidence: medium
+  - claim_id: CLAIM-PRODUCT-COOLING-001
+    claim: Liquid-cooling candidates map to cooling node but proof is weaker.
+    claim_type: inference_from_fact
+    evidence_refs:
+    - SRC-COMPANY-FILINGS-COOLING
+    evidence_grade: weak
+    confidence: low
+  source_backed_facts:
+  - 公开资料已记录为证据线索
+  inferences_from_facts:
+  - 需后续证据审计和置信度cap
+  prior_knowledge_hypotheses: []
+  open_questions:
+  - 后续agent需验证公开证据、产品映射、替代路线和拥挤度
+  known_gaps:
+  - 直接客户/订单/认证证据不完整
+  required_next_action: Continue dependency-gated workflow
+  confidence_cap: research-priority only until audited
+  do_not_use_as_instruction: true
+  acceptance_criteria:
+  - downstream agent consumes accepted artifacts only
+  branch_id: BR-AI-RACK-20260604
+  payload:
+    branch_id: BR-AI-RACK-20260604
+    claim_ids:
+    - CLAIM-SCHEME-AI-001
+    - CLAIM-CHOKE-OPTICAL-001
+    - CLAIM-CHOKE-PCB-001
+    - CLAIM-CHOKE-COOLING-001
+    required_source_authority_rank: A0-A2 preferred
+    source_questions:
+    - verify optical product link
+    - verify PCB/CCL product link
+    - verify liquid cooling order/customer evidence
+    - extract exact filing quotes

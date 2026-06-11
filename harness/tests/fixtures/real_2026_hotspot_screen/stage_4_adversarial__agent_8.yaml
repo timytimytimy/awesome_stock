@@ -1,0 +1,6 @@
+artifacts:
+- artifact_id: ALT-AI-RACK-20260604
+  artifact_type: alternative_route
+  branch_id: BR-AI-RACK-20260604
+  summary: Second sources, architecture design-around and standardization can reduce chokepoint strength.
+handoff_packets: []

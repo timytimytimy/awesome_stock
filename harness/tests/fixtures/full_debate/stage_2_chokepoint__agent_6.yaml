@@ -1,0 +1,48 @@
+artifacts:
+  - artifact_id: CHOKE-001
+    artifact_type: chokepoint_card
+    branch_id: BR-001
+    downstream_scheme: GB200 NVL72 rack
+    scheme_requirement_creating_scarcity: Higher rack thermal load
+    chain:
+      first_order: liquid cooling system
+      second_order: CDU
+      third_order: pump/valve/control components
+      fourth_order: reliability testing and qualification
+    bottleneck_mechanism: [capacity, certification, customer_qualification]
+    why_old_solution_is_insufficient: Air cooling may be insufficient at higher density
+    scarcity_evidence: [Qualification and reliability cycle may constrain suppliers]
+    substitute_second_source_risk: [Air cooling design-around possible for lower density]
+    mapped_a_share_companies: []
+    status: inferred
+    confidence: medium
+    what_would_disprove: [Broad second-source qualification]
+handoff_packets:
+  - handoff_id: H004
+    from_agent: agent_6
+    to_agent: agent_1
+    intent: chokepoint_to_company_pool
+    stage: stage_3_company_pool
+    input_artifact_ids: [branch_card, chokepoint_card]
+    artifact_summary: Chokepoint card ready for company pool discovery
+    claims:
+      - claim_id: CLAIM-CHOKE-001
+        claim: CDU qualification may be a second-order chokepoint
+        claim_type: inference_from_fact
+        evidence_refs: [SRC-SCHEME-001-1]
+        evidence_grade: medium
+        confidence: medium
+    source_backed_facts: [GB200 rack has higher density placeholder]
+    inferences_from_facts: [CDU qualification may bottleneck]
+    prior_knowledge_hypotheses: []
+    open_questions: ["Which A-share companies produce qualified CDUs?"]
+    known_gaps: [Need product and customer evidence]
+    required_next_action: Build company pool
+    confidence_cap: <=65 until scarcity/customer evidence
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Agent 4 maps companies only to this chokepoint]
+    payload:
+      branch_id: BR-001
+      downstream_scheme: GB200 NVL72 rack
+      bottleneck_mechanism: CDU qualification
+      required_company_product_evidence: product/customer/certification evidence

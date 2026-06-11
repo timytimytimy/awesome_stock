@@ -1,0 +1,17 @@
+caps:
+  broad_theme_only: 45
+  named_scheme_no_public_source: 55
+  incomplete_bom_map: 60
+  inferred_chokepoint_missing_scarcity: 65
+  company_product_no_scheme_mapping: 60
+  company_product_no_customer_order_certification: 70
+  strong_alternative_routes: 75
+  weak_financial_governance: 75
+  missing_product_matrix_for_platform_upgrade: 70
+  bom_value_capture_without_uncertainty: 65
+  c2_c3_customer_lead_used_as_revenue_proof: 60
+  c4_rumor_used_as_conclusion: 50
+  unaudited_market_share_claim: 60
+  single_company_patch_in_multi_stock_screen: 65
+  missing_screen_wide_consistency_table: 65
+  active_candidate_missing_binding_cap: 65

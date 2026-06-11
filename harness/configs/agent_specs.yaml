@@ -1,0 +1,112 @@
+agents:
+  agent_1:
+    name: Lead Orchestrator and Router
+    tier: router
+    prompt_file: references/agent-prompts/01-orchestrator.md
+    output_artifacts: [orchestration_plan, branch_plan]
+    allowed_handoff_intents: [scope_to_hotspot, scope_to_scheme, branch_selection_to_deep_dive, constructive_case_to_citation, constructive_case_to_bear_case, constructive_case_to_alternative_route, claims_to_evidence_audit, company_cards_to_market_crowding, company_cards_to_financial_governance, adversarial_review_to_constructive_response, constructive_response_to_arbiter, adversarial_review_to_arbiter, arbiter_to_compliance, compliance_to_report, arbiter_to_report]
+  agent_2:
+    name: Future Hotspot Scout
+    tier: reader
+    prompt_file: references/agent-prompts/02-future-hotspot-forecaster.md
+    allowed_inputs: [scope_to_hotspot]
+    output_artifacts: [hotspot_card, branch_card]
+    allowed_handoff_intents: [hotspot_to_scheme]
+  agent_3:
+    name: Downstream Scheme Researcher
+    tier: reader
+    prompt_file: references/agent-prompts/03-downstream-scheme-researcher.md
+    allowed_inputs: [scope_to_scheme, hotspot_to_scheme]
+    output_artifacts: [scheme_card, branch_card]
+    allowed_handoff_intents: [scheme_to_chokepoint]
+  agent_3_5:
+    name: Branch Selection Arbiter
+    tier: router
+    prompt_file: references/agent-prompts/03_5-branch-selection-arbiter.md
+    allowed_inputs: [hotspot_to_scheme, scope_to_scheme]
+    output_artifacts: [branch_plan, branch_card]
+    allowed_handoff_intents: [branch_selection_to_deep_dive]
+  agent_4:
+    name: A-share Company Pool Discoverer
+    tier: reader
+    prompt_file: references/agent-prompts/04-company-pool-discoverer.md
+    allowed_inputs: [chokepoint_to_company_pool]
+    output_artifacts: [company_pool]
+    allowed_handoff_intents: [company_pool_to_product_research]
+  agent_5:
+    name: Company Product Scheme Researcher
+    tier: reader
+    prompt_file: references/agent-prompts/05-company-product-scheme-researcher.md
+    allowed_inputs: [company_pool_to_product_research]
+    output_artifacts: [company_product_card]
+    allowed_handoff_intents: [constructive_case_to_citation]
+  agent_5_5:
+    name: Source Retriever and Citation Builder
+    tier: reader
+    prompt_file: references/agent-prompts/05_5-source-citation-builder.md
+    allowed_inputs: [constructive_case_to_citation]
+    output_artifacts: [evidence_ledger, source_digest]
+    allowed_handoff_intents: []
+  agent_6:
+    name: Chokepoint Decomposer
+    tier: analyzer
+    prompt_file: references/agent-prompts/06-chokepoint-decomposer.md
+    allowed_inputs: [scheme_to_chokepoint]
+    output_artifacts: [chokepoint_card]
+    allowed_handoff_intents: [chokepoint_to_company_pool]
+  agent_7:
+    name: Bear-case Falsifier
+    tier: analyzer
+    prompt_file: references/agent-prompts/07-bear-case-falsifier.md
+    allowed_inputs: [constructive_case_to_bear_case]
+    output_artifacts: [bear_case]
+    allowed_handoff_intents: [adversarial_review_to_constructive_response, adversarial_review_to_arbiter]
+  agent_8:
+    name: Alternative-route Attacker
+    tier: analyzer
+    prompt_file: references/agent-prompts/08-alternative-route-attacker.md
+    allowed_inputs: [constructive_case_to_alternative_route]
+    output_artifacts: [alternative_route]
+    allowed_handoff_intents: [adversarial_review_to_constructive_response, adversarial_review_to_arbiter]
+  agent_9:
+    name: Citation Verifier and Evidence Auditor
+    tier: analyzer
+    prompt_file: references/agent-prompts/09-evidence-auditor.md
+    allowed_inputs: [claims_to_evidence_audit]
+    output_artifacts: [evidence_audit]
+    allowed_handoff_intents: [adversarial_review_to_constructive_response, adversarial_review_to_arbiter]
+  agent_10:
+    name: Market Mispricing and Crowding Analyst
+    tier: analyzer
+    prompt_file: references/agent-prompts/10-market-mispricing-crowding-analyst.md
+    allowed_inputs: [company_cards_to_market_crowding]
+    output_artifacts: [market_crowding]
+    allowed_handoff_intents: [adversarial_review_to_constructive_response, adversarial_review_to_arbiter]
+  agent_11:
+    name: Financial Quality and Governance Analyst
+    tier: analyzer
+    prompt_file: references/agent-prompts/11-financial-governance-analyst.md
+    allowed_inputs: [company_cards_to_financial_governance]
+    output_artifacts: [financial_governance]
+    allowed_handoff_intents: [adversarial_review_to_constructive_response, adversarial_review_to_arbiter]
+  agent_11_5:
+    name: Constructive Response Agent
+    tier: analyzer
+    prompt_file: references/agent-prompts/11_5-constructive-response.md
+    allowed_inputs: [adversarial_review_to_constructive_response]
+    output_artifacts: [constructive_response, debate_issue_table]
+    allowed_handoff_intents: [constructive_response_to_arbiter]
+  agent_12:
+    name: Arbiter, Scoring, and Report Synthesizer
+    tier: writer
+    prompt_file: references/agent-prompts/12-arbiter-scoring-report-synthesizer.md
+    allowed_inputs: [constructive_response_to_arbiter, adversarial_review_to_arbiter, arbiter_to_report]
+    output_artifacts: [arbiter_report, final_report]
+    allowed_handoff_intents: [arbiter_to_compliance]
+  agent_13:
+    name: Compliance and Investment Boundary Auditor
+    tier: compliance
+    prompt_file: references/agent-prompts/13-compliance-boundary-auditor.md
+    allowed_inputs: [arbiter_to_compliance]
+    output_artifacts: [compliance_audit, final_report]
+    allowed_handoff_intents: [compliance_to_report]

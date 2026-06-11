@@ -1,0 +1,18 @@
+artifacts:
+  - artifact_id: AUDIT-001
+    artifact_type: evidence_audit
+    branch_id: BR-001
+    claim: CDU qualification may be a second-order chokepoint
+    evidence_used:
+      - source: SRC-SCHEME-001-1
+        type: downstream_scheme
+        date: '2026-01-01'
+    directly_proves_claim: false
+    evidence_grade: medium
+    source_backed_facts: [Scheme exists placeholder]
+    inference: [CDU chokepoint remains inference]
+    hypothesis: []
+    missing_evidence: [Named customer qualification]
+    confidence_cap: inferred_chokepoint
+    score_cap: 65
+handoff_packets: []

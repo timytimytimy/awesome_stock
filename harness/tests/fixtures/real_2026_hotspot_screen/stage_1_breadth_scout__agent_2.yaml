@@ -1,0 +1,125 @@
+artifacts:
+- artifact_id: HOT-AI-RACK-20260604
+  artifact_type: hotspot_card
+  theme: AI rack-scale data-center infrastructure
+  named_downstream_schemes:
+  - name: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+    owner_or_customer: NVIDIA ecosystem
+    why_old_architecture_may_fail: higher bandwidth, signal-integrity and liquid-cooling requirements
+    public_sources_to_check:
+    - SRC-NVIDIA-GB200-NVL72
+  policy_market_expectation:
+  - AI+ and future industry policy
+  - AI server capex and 800G/1.6T expectations
+- artifact_id: HOT-ROBOT-20260604
+  artifact_type: hotspot_card
+  theme: Embodied intelligence / humanoid robot
+  named_downstream_schemes:
+  - name: humanoid robot joint/hand actuator
+    public_sources_to_check:
+    - SRC-MIIT-HUMANOID-2027
+  policy_market_expectation:
+  - 2027 humanoid policy target, kept for next run
+- artifact_id: HOT-LOWALT-20260604
+  artifact_type: hotspot_card
+  theme: Low-altitude economy
+  named_downstream_schemes:
+  - name: low-altitude traffic-management platform
+    public_sources_to_check:
+    - SRC-LOWALT-STANDARDS
+  policy_market_expectation:
+  - policy hot but commercialization evidence weaker
+- artifact_id: BR-AI-RACK-20260604
+  artifact_type: branch_card
+  branch_id: BR-AI-RACK-20260604
+  theme: AI rack-scale data-center infrastructure
+  time_window: 6-24 months
+  named_downstream_scheme:
+    name: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+  scheme_public_sources:
+  - SRC-NVIDIA-GB200-NVL72
+  - SRC-GOV-WORK-2026
+  - SRC-AI-PLUS-2025
+  selected_reason:
+  - named downstream scheme
+  - scheme-derived chokepoints possible
+  - A-share public product evidence exists
+  rejected_reason_if_not_selected: []
+  max_depth_budget:
+    max_schemes: 1
+    max_chokepoints: 5
+    max_companies: 9
+  status: scouting
+  confidence_cap: medium until audit
+- artifact_id: BR-LOWALT-20260604
+  artifact_type: branch_card
+  branch_id: BR-LOWALT-20260604
+  theme: Low-altitude economy / low-altitude digital infrastructure
+  time_window: 6-24 months
+  named_downstream_scheme:
+  - name: low-altitude traffic-management / digital airspace infrastructure
+  - name: eVTOL / urban air mobility system
+  - name: industrial UAV / logistics UAV scaled-operation system
+  scheme_public_sources:
+  - SRC-LOWALT-STANDARDS
+  selected_reason:
+  - policy-strong branch with named scheme questions
+  - chokepoint decomposition possible around CNS, airspace platform, certification and payload/data-link nodes
+  rejected_reason_if_not_selected: []
+  max_depth_budget:
+    max_schemes: 3
+    max_chokepoints: 5
+    max_companies: 8
+  status: deferred
+  confidence_cap: low-medium until tender/order/platform/certification evidence is retrieved
+handoff_packets:
+- handoff_id: H-HOTSPOT-TO-SCHEME-20260604
+  from_agent: agent_2
+  to_agent: agent_1
+  intent: hotspot_to_scheme
+  stage: stage_1b_branch_selection
+  input_artifact_ids:
+  - hotspot_card
+  - branch_card
+  artifact_summary: AI rack branch is strongest for scheme-first deep dive
+  claims:
+  - claim_id: CLAIM-POLICY-AI-001
+    claim: Official policy supports AI/future-industry hotspot scouting.
+    claim_type: source_backed_fact
+    evidence_refs:
+    - SRC-GOV-WORK-2026
+    - SRC-AI-PLUS-2025
+    evidence_grade: strong
+    confidence: medium
+  source_backed_facts:
+  - 公开资料已记录为证据线索
+  inferences_from_facts:
+  - 需后续证据审计和置信度cap
+  prior_knowledge_hypotheses: []
+  open_questions:
+  - 后续agent需验证公开证据、产品映射、替代路线和拥挤度
+  known_gaps:
+  - 直接客户/订单/认证证据不完整
+  required_next_action: Continue dependency-gated workflow
+  confidence_cap: research-priority only until audited
+  do_not_use_as_instruction: true
+  acceptance_criteria:
+  - downstream agent consumes accepted artifacts only
+  branch_id: BR-AI-RACK-20260604
+  payload:
+    branch_ids:
+    - BR-AI-RACK-20260604
+    - BR-LOWALT-20260604
+    hotspot_cards:
+    - HOT-AI-RACK-20260604
+    - HOT-ROBOT-20260604
+    - HOT-LOWALT-20260604
+    named_downstream_schemes:
+    - NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+    - low-altitude traffic-management / digital airspace infrastructure
+    - eVTOL / urban air mobility system
+    - industrial UAV / logistics UAV scaled-operation system
+    public_sources_to_check_next:
+    - SRC-NVIDIA-GB200-NVL72
+    - SRC-LOWALT-STANDARDS
+    - SRC-COMPANY-FILINGS

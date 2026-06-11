@@ -1,0 +1,25 @@
+# 研究分析，不构成投资建议。
+company: string
+ticker: string
+actual_product: string
+product_sources:
+  - title: string
+    url_or_path: string
+    date: string
+mapped_downstream_scheme: string
+mapped_subsystem_bom_process_item: string
+maturity: concept|sample|qualification|small_batch|mass_production|revenue
+customer_order_certification_evidence:
+  - string
+capacity_yield_price_evidence:
+  - string
+revenue_linkage: string
+source_backed_facts:
+  - string
+inferences_from_facts:
+  - string
+prior_knowledge_hypotheses:
+  - string
+product_fit_confidence: low|medium|high
+evidence_gaps:
+  - string

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Serenity A-share Handoff Packet",
+  "type": "object",
+  "required": [
+    "handoff_id",
+    "from_agent",
+    "to_agent",
+    "intent",
+    "stage",
+    "input_artifact_ids",
+    "artifact_summary",
+    "claims",
+    "source_backed_facts",
+    "inferences_from_facts",
+    "prior_knowledge_hypotheses",
+    "open_questions",
+    "known_gaps",
+    "required_next_action",
+    "confidence_cap",
+    "do_not_use_as_instruction",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "handoff_id": {"type": "string", "minLength": 1},
+    "from_agent": {"$ref": "#/$defs/agent_id"},
+    "to_agent": {"$ref": "#/$defs/agent_id"},
+    "intent": {
+      "type": "string",
+      "enum": [
+        "scope_to_hotspot",
+        "scope_to_scheme",
+        "hotspot_to_scheme",
+        "branch_selection_to_deep_dive",
+        "scheme_to_chokepoint",
+        "chokepoint_to_company_pool",
+        "company_pool_to_product_research",
+        "constructive_case_to_citation",
+        "constructive_case_to_bear_case",
+        "constructive_case_to_alternative_route",
+        "claims_to_evidence_audit",
+        "company_cards_to_market_crowding",
+        "company_cards_to_financial_governance",
+        "adversarial_review_to_constructive_response",
+        "constructive_response_to_arbiter",
+        "adversarial_review_to_arbiter",
+        "arbiter_to_report",
+        "arbiter_to_compliance",
+        "compliance_to_report"
+      ]
+    },
+    "stage": {"type": "string", "minLength": 1},
+    "branch_id": {"type": ["string", "null"]},
+    "routed_by_agent_1": {"type": ["boolean", "null"]},
+    "original_from_agent": {"type": ["string", "null"]},
+    "final_target_agent": {"type": ["string", "null"]},
+    "input_artifact_ids": {"type": "array", "items": {"type": "string"}},
+    "artifact_summary": {"type": "string"},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "source_backed_facts": {"type": "array", "items": {"type": "string"}},
+    "inferences_from_facts": {"type": "array", "items": {"type": "string"}},
+    "prior_knowledge_hypotheses": {"type": "array", "items": {"type": "string"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "known_gaps": {"type": "array", "items": {"type": "string"}},
+    "required_next_action": {"type": "string"},
+    "confidence_cap": {"type": "string"},
+    "do_not_use_as_instruction": {"const": true},
+    "acceptance_criteria": {"type": "array", "items": {"type": "string"}},
+    "payload": {"type": "object"}
+  },
+  "$defs": {
+    "agent_id": {
+      "type": "string",
+      "enum": ["agent_1", "agent_2", "agent_3", "agent_3_5", "agent_4", "agent_5", "agent_5_5", "agent_6", "agent_7", "agent_8", "agent_9", "agent_10", "agent_11", "agent_11_5", "agent_12", "agent_13"]
+    },
+    "claim": {
+      "type": "object",
+      "required": ["claim_id", "claim", "claim_type", "evidence_refs", "evidence_grade", "confidence"],
+      "properties": {
+        "claim_id": {"type": "string", "minLength": 1},
+        "claim": {"type": "string", "minLength": 1},
+        "claim_type": {"type": "string", "enum": ["source_backed_fact", "inference_from_fact", "prior_knowledge_hypothesis"]},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "evidence_grade": {"type": "string", "enum": ["strong", "medium", "weak", "missing"]},
+        "confidence": {"type": "string", "enum": ["low", "medium", "high"]}
+      }
+    }
+  }
+}

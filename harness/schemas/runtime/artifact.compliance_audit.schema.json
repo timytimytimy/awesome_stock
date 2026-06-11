@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": ["compliance_status", "banned_language_found", "required_edits", "investment_boundary_checks"],
+  "properties": {
+    "compliance_status": {"type": "string", "enum": ["pass", "fail", "needs_edits"]},
+    "banned_language_found": {"type": "array", "items": {"type": "string"}},
+    "required_edits": {"type": "array", "items": {"type": "string"}},
+    "investment_boundary_checks": {
+      "type": "object",
+      "required": [
+        "disclaimer_present",
+        "no_buy_sell_hold_advice",
+        "no_target_price",
+        "no_position_sizing",
+        "no_guaranteed_return",
+        "kol_not_used_as_evidence"
+      ],
+      "properties": {
+        "disclaimer_present": {"type": "boolean"},
+        "no_buy_sell_hold_advice": {"type": "boolean"},
+        "no_target_price": {"type": "boolean"},
+        "no_position_sizing": {"type": "boolean"},
+        "no_guaranteed_return": {"type": "boolean"},
+        "kol_not_used_as_evidence": {"type": "boolean"}
+      }
+    }
+  }
+}

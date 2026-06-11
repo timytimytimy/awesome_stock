@@ -1,0 +1,86 @@
+intents:
+  scope_to_hotspot:
+    from: agent_1
+    to: agent_2
+    required_fields: [user_objective, scope, time_window]
+  scope_to_scheme:
+    from: agent_1
+    to: agent_3
+    required_fields: [user_objective, scope, required_public_source_depth]
+  hotspot_to_scheme:
+    from: agent_2
+    to: agent_1
+    required_artifacts: [branch_card]
+    required_fields: [branch_ids, hotspot_cards, named_downstream_schemes, public_sources_to_check_next]
+  branch_selection_to_deep_dive:
+    from: agent_3_5
+    to: agent_1
+    required_artifacts: [branch_card]
+    required_fields: [selected_branch_ids, rejected_branch_reasons, branch_budgets, source_questions]
+  scheme_to_chokepoint:
+    from: agent_3
+    to: agent_1
+    required_artifacts: [branch_card, scheme_card]
+    required_fields: [branch_id, scheme_name, public_sources, old_architecture, new_architecture, architecture_delta, subsystem_bom_process_map]
+  chokepoint_to_company_pool:
+    from: agent_6
+    to: agent_1
+    required_artifacts: [branch_card, chokepoint_card]
+    required_fields: [branch_id, downstream_scheme, bottleneck_mechanism, required_company_product_evidence]
+  company_pool_to_product_research:
+    from: agent_4
+    to: agent_1
+    required_artifacts: [branch_card, company_pool]
+    required_fields: [branch_id, company_pool, possible_scheme_links, next_verification_questions]
+  constructive_case_to_citation:
+    from: agent_1
+    to: agent_5_5
+    required_artifacts: [branch_card, scheme_card, chokepoint_card, company_product_card]
+    required_fields: [branch_id, claim_ids, required_source_authority_rank, source_questions]
+  constructive_case_to_bear_case:
+    from: agent_1
+    to: agent_7
+    required_artifacts: [branch_card, scheme_card, chokepoint_card, company_product_card, evidence_ledger]
+  constructive_case_to_alternative_route:
+    from: agent_1
+    to: agent_8
+    required_artifacts: [branch_card, chokepoint_card, company_product_card, evidence_ledger]
+  claims_to_evidence_audit:
+    from: agent_1
+    to: agent_9
+    required_artifacts: [branch_card, scheme_card, chokepoint_card, company_product_card, evidence_ledger]
+  company_cards_to_market_crowding:
+    from: agent_1
+    to: agent_10
+    required_artifacts: [branch_card, company_product_card]
+  company_cards_to_financial_governance:
+    from: agent_1
+    to: agent_11
+    required_artifacts: [branch_card, company_product_card]
+  adversarial_review_to_constructive_response:
+    from: agent_1
+    to: agent_11_5
+    required_artifacts: [bear_case, alternative_route, evidence_audit, market_crowding, financial_governance]
+  constructive_response_to_arbiter:
+    from: agent_1
+    to: agent_12
+    required_artifacts: [constructive_response, debate_issue_table]
+    required_fields: [issue_ids, accepted_downgrades, unresolved_disputes]
+  adversarial_review_to_arbiter:
+    from: agent_1
+    to: agent_12
+    required_artifacts: [bear_case, alternative_route, evidence_audit, market_crowding, financial_governance]
+  arbiter_to_compliance:
+    from: agent_1
+    to: agent_13
+    required_artifacts: [final_report]
+    required_fields: [report_artifact_id, compliance_questions]
+  compliance_to_report:
+    from: agent_1
+    to: agent_1
+    required_artifacts: [compliance_audit, final_report]
+    required_fields: [compliance_status, required_edits, final_report_artifact_id]
+  arbiter_to_report:
+    from: agent_1
+    to: agent_12
+    required_artifacts: [branch_card, scheme_card, chokepoint_card, company_product_card, evidence_ledger, bear_case, alternative_route, evidence_audit, market_crowding, financial_governance, constructive_response]

@@ -1,0 +1,48 @@
+artifacts:
+  - artifact_id: HOT-001
+    artifact_type: hotspot_card
+    theme: AI rack infrastructure
+    named_downstream_schemes:
+      - name: GB200 NVL72 rack
+        owner_or_customer: NVIDIA ecosystem
+        why_old_architecture_may_fail: Higher rack density changes power and cooling needs
+        public_sources_to_check: [NVIDIA official architecture]
+  - artifact_id: BR-001
+    artifact_type: branch_card
+    branch_id: BR-001
+    theme: AI rack infrastructure
+    time_window: 6-24 months
+    named_downstream_scheme:
+      name: GB200 NVL72 rack
+    scheme_public_sources: []
+    selected_reason: [AI rack thermal density creates scheme research question]
+    rejected_reason_if_not_selected: []
+    max_depth_budget:
+      max_schemes: 2
+      max_chokepoints: 4
+      max_companies: 6
+    status: scouting
+    confidence_cap: medium
+handoff_packets:
+  - handoff_id: H002A
+    from_agent: agent_2
+    to_agent: agent_1
+    intent: hotspot_to_scheme
+    stage: stage_1b_branch_selection
+    input_artifact_ids: [branch_card]
+    artifact_summary: Hotspot branch candidates ready for branch selection
+    claims: []
+    source_backed_facts: []
+    inferences_from_facts: [AI rack density may require named scheme research]
+    prior_knowledge_hypotheses: []
+    open_questions: ["Whether GB200 rack creates public chokepoints"]
+    known_gaps: [Need official source verification]
+    required_next_action: Select branch lanes
+    confidence_cap: medium
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Agent 3.5 selects branch IDs]
+    payload:
+      branch_ids: [BR-001]
+      hotspot_cards: [HOT-001]
+      named_downstream_schemes: [GB200 NVL72 rack]
+      public_sources_to_check_next: [NVIDIA official architecture]

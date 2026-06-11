@@ -1,0 +1,40 @@
+artifacts:
+  - artifact_id: POOL-001
+    artifact_type: company_pool
+    branch_id: BR-001
+    companies:
+      - company: Example Cooling Co
+        ticker: 000001.SZ
+        branch_id: BR-001
+        possible_scheme_link: CDU supplier candidate
+        source: annual report placeholder
+        evidence_grade: medium
+handoff_packets:
+  - handoff_id: H005
+    from_agent: agent_4
+    to_agent: agent_1
+    intent: company_pool_to_product_research
+    stage: stage_3b_product_research
+    input_artifact_ids: [branch_card, company_pool]
+    artifact_summary: Company pool ready for product research
+    claims:
+      - claim_id: CLAIM-POOL-001
+        claim: Example Cooling Co is a candidate CDU company for verification
+        claim_type: prior_knowledge_hypothesis
+        evidence_refs: []
+        evidence_grade: missing
+        confidence: low
+    source_backed_facts: []
+    inferences_from_facts: []
+    prior_knowledge_hypotheses: [Example Cooling Co may have CDU exposure]
+    open_questions: ["Does it have actual product/customer evidence?"]
+    known_gaps: [Need filings/product sources]
+    required_next_action: Verify product scheme fit
+    confidence_cap: company lead only
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Agent 5 verifies actual product]
+    payload:
+      branch_id: BR-001
+      company_pool: [Example Cooling Co]
+      possible_scheme_links: [CDU]
+      next_verification_questions: [actual product, customer evidence]

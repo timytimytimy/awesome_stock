@@ -1,0 +1,35 @@
+# Source snapshot / connector governance policy.
+# Default is conservative: do not fetch remote content unless a run explicitly enables it.
+fetch_remote: false
+timeout_seconds: 10
+max_bytes: 2000000
+hash_algorithm: sha256
+archive_mode: metadata_only # metadata_only|fetch_remote|file_copy
+freshness_days:
+  A0: 365
+  A1: 365
+  A2: 730
+  A3: 180
+  A4: 90
+  A5: 30
+allowed_domains: [] # empty means no domain allowlist; still obey fetch_remote=false
+blocked_domains:
+  - localhost
+  - 127.0.0.1
+  - 0.0.0.0
+redact_query_params:
+  - token
+  - access_token
+  - api_key
+  - key
+  - secret
+  - password
+  - signature
+  - sig
+weak_source_quarantine:
+  ranks: [A4, A5]
+  rule: "lead_only_no_high_confidence"
+pii_secret_policy:
+  store_raw_cookies: false
+  store_authorization_headers: false
+  redact_query_params: true

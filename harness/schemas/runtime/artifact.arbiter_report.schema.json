@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "content": {
+      "type": [
+        "string",
+        "object",
+        "array"
+      ]
+    },
+    "branch_id": {
+      "type": "string"
+    }
+  }
+}

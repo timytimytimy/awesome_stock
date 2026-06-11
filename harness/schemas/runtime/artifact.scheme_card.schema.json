@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "required": [
+    "scheme_name",
+    "public_sources",
+    "old_architecture",
+    "new_architecture",
+    "architecture_delta",
+    "bom_process_material_equipment_test_map",
+    "source_backed_facts",
+    "inferences_from_facts",
+    "prior_knowledge_hypotheses",
+    "evidence_gaps"
+  ],
+  "properties": {
+    "scheme_name": {
+      "type": "string"
+    },
+    "public_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "old_architecture": {
+      "type": [
+        "string",
+        "object",
+        "array"
+      ]
+    },
+    "new_architecture": {
+      "type": [
+        "string",
+        "object",
+        "array"
+      ]
+    },
+    "architecture_delta": {
+      "type": "array",
+      "minItems": 1
+    },
+    "bom_process_material_equipment_test_map": {
+      "type": "array",
+      "minItems": 1
+    },
+    "source_backed_facts": {
+      "type": "array"
+    },
+    "inferences_from_facts": {
+      "type": "array"
+    },
+    "prior_knowledge_hypotheses": {
+      "type": "array"
+    },
+    "evidence_gaps": {
+      "type": "array"
+    }
+  }
+}

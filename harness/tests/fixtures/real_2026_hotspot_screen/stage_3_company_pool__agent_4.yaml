@@ -1,0 +1,114 @@
+artifacts:
+- artifact_id: POOL-AI-RACK-20260604
+  artifact_type: company_pool
+  branch_id: BR-AI-RACK-20260604
+  companies:
+  - company: 中际旭创
+    ticker: 300308.SZ
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: optical module
+    source: CNINFO/company disclosure lead
+    evidence_grade: medium
+  - company: 新易盛
+    ticker: 300502.SZ
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: optical module
+    source: CNINFO/company disclosure lead
+    evidence_grade: medium
+  - company: 天孚通信
+    ticker: 300394.SZ
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: optical components
+    source: CNINFO/company disclosure lead
+    evidence_grade: medium
+  - company: 胜宏科技
+    ticker: 300476.SZ
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: high-speed PCB
+    source: CNINFO/company disclosure lead
+    evidence_grade: medium
+  - company: 沪电股份
+    ticker: 002463.SZ
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: high-speed PCB
+    source: CNINFO/company disclosure lead
+    evidence_grade: medium
+  - company: 生益科技
+    ticker: 600183.SH
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: low-loss CCL
+    source: CNINFO/company disclosure lead
+    evidence_grade: medium
+  - company: 英维克
+    ticker: 002837.SZ
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: data-center liquid cooling
+    source: CNINFO/company disclosure lead
+    evidence_grade: low-medium
+  - company: 高澜股份
+    ticker: 300499.SZ
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: liquid cooling
+    source: CNINFO/company disclosure lead
+    evidence_grade: low-medium
+  - company: 申菱环境
+    ticker: 301018.SZ
+    branch_id: BR-AI-RACK-20260604
+    possible_scheme_link: data-center thermal management
+    source: CNINFO/company disclosure lead
+    evidence_grade: low-medium
+handoff_packets:
+- handoff_id: H-POOL-TO-PRODUCT-20260604
+  from_agent: agent_4
+  to_agent: agent_1
+  intent: company_pool_to_product_research
+  stage: stage_3b_product_research
+  input_artifact_ids:
+  - branch_card
+  - company_pool
+  - chokepoint_card
+  artifact_summary: Company pool ready after scheme-derived chokepoints
+  claims:
+  - claim_id: CLAIM-POOL-001
+    claim: A-share pool maps to optical, PCB/CCL and liquid-cooling nodes for verification.
+    claim_type: inference_from_fact
+    evidence_refs:
+    - SRC-COMPANY-FILINGS
+    evidence_grade: medium
+    confidence: medium
+  source_backed_facts:
+  - 公开资料已记录为证据线索
+  inferences_from_facts:
+  - 需后续证据审计和置信度cap
+  prior_knowledge_hypotheses: []
+  open_questions:
+  - 后续agent需验证公开证据、产品映射、替代路线和拥挤度
+  known_gaps:
+  - 直接客户/订单/认证证据不完整
+  required_next_action: Continue dependency-gated workflow
+  confidence_cap: research-priority only until audited
+  do_not_use_as_instruction: true
+  acceptance_criteria:
+  - downstream agent consumes accepted artifacts only
+  branch_id: BR-AI-RACK-20260604
+  payload:
+    branch_id: BR-AI-RACK-20260604
+    company_pool:
+    - 中际旭创
+    - 新易盛
+    - 天孚通信
+    - 胜宏科技
+    - 沪电股份
+    - 生益科技
+    - 英维克
+    - 高澜股份
+    - 申菱环境
+    possible_scheme_links:
+    - optical
+    - PCB/CCL
+    - liquid cooling
+    next_verification_questions:
+    - actual product
+    - customer evidence
+    - capacity
+    - revenue linkage

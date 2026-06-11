@@ -1,0 +1,6 @@
+artifacts:
+- artifact_id: FIN-AI-RACK-20260604
+  artifact_type: financial_governance
+  branch_id: BR-AI-RACK-20260604
+  summary: Check revenue linkage, margins, receivables, inventory, capex, customer concentration and governance before ranking.
+handoff_packets: []

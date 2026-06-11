@@ -1,0 +1,23 @@
+# 研究分析，不构成投资建议。
+downstream_scheme: string
+scheme_requirement_creating_scarcity: string
+chain:
+  first_order: string
+  second_order: string
+  third_order: string
+  fourth_order: string
+bottleneck_mechanism:
+  - physical|process|capacity|yield|certification|lead_time|customer_qualification|pricing
+why_old_solution_is_insufficient: string
+scarcity_evidence:
+  - string
+substitute_second_source_risk:
+  - string
+mapped_a_share_companies:
+  - company: string
+    ticker: string
+    product_fit: string
+status: validated|inferred|hypothesis_only|concept_only
+confidence: low|medium|high
+what_would_disprove:
+  - string

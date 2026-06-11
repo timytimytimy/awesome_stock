@@ -1,0 +1,18 @@
+# 研究分析，不构成投资建议。
+claim: string
+evidence_used:
+  - source: string
+    type: downstream_scheme|company_product|customer_order|certification|capacity|financial|market|weak_lead
+    date: string
+directly_proves_claim: true|false
+evidence_grade: strong|medium|weak|mixed
+source_backed_facts:
+  - string
+inference:
+  - string
+hypothesis:
+  - string
+missing_evidence:
+  - string
+confidence_cap: theme_lead|scheme_hypothesis|scheme_candidate|inferred_chokepoint|company_lead|candidate|watchlist|priority_research
+score_cap: integer

@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "required": [
+    "branch_id",
+    "top_5_source_backed_facts",
+    "top_5_gaps",
+    "do_not_carry_forward"
+  ],
+  "properties": {
+    "branch_id": {
+      "type": "string"
+    },
+    "top_5_source_backed_facts": {
+      "type": "array"
+    },
+    "top_5_gaps": {
+      "type": "array"
+    },
+    "do_not_carry_forward": {
+      "type": "array"
+    }
+  }
+}

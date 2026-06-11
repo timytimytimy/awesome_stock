@@ -1,0 +1,41 @@
+artifacts:
+  - artifact_id: RESPONSE-001
+    artifact_type: constructive_response
+    branch_id: BR-001
+    accepted_downgrades: [Customer qualification evidence remains missing]
+    rebuttals_with_sources: []
+    unresolved_disputes: [Whether CDU qualification is hard-to-bypass]
+    new_kill_criteria: [No named customer evidence within 12 months]
+  - artifact_id: ISSUE-TABLE-001
+    artifact_type: debate_issue_table
+    branch_id: BR-001
+    issues:
+      - issue_id: ISSUE-001
+        attack_type: alternative_route
+        attack_claim: second sources may reduce scarcity
+        constructive_response: downgrade accepted until customer evidence appears
+        arbiter_question: whether chokepoint remains high priority
+        confidence_impact: -1
+handoff_packets:
+  - handoff_id: H0115
+    from_agent: agent_11_5
+    to_agent: agent_1
+    intent: constructive_response_to_arbiter
+    stage: stage_5_arbiter
+    input_artifact_ids: [constructive_response, debate_issue_table]
+    artifact_summary: Constructive response ready for arbiter
+    claims: []
+    source_backed_facts: []
+    inferences_from_facts: []
+    prior_knowledge_hypotheses: []
+    open_questions: [Resolve remaining downgrade]
+    known_gaps: [Customer evidence]
+    required_next_action: Arbiter scoring
+    confidence_cap: medium
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Agent 12 preserves disputes]
+    payload:
+      branch_id: BR-001
+      issue_ids: [ISSUE-001]
+      accepted_downgrades: [Customer qualification evidence remains missing]
+      unresolved_disputes: [Whether CDU qualification is hard-to-bypass]

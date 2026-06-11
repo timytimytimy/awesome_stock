@@ -1,0 +1,102 @@
+artifacts:
+- artifact_id: SCHEME-AI-RACK-20260604
+  artifact_type: scheme_card
+  branch_id: BR-AI-RACK-20260604
+  scheme_name: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+  owner_customer_ecosystem: NVIDIA Blackwell ecosystem
+  public_sources:
+  - source_id: SRC-NVIDIA-GB200-NVL72
+    title: NVIDIA GB200 NVL72 official page
+    url_or_path: https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+    date: 2024-2026
+    type: official_scheme_document
+    authority_rank: A1
+  - source_id: SRC-AI-PLUS-2025
+    title: State Council AI+ policy lead
+    url_or_path: https://www.gov.cn/
+    date: '2025'
+    type: official_policy
+    authority_rank: A0
+  old_architecture: lower-density GPU server racks
+  new_architecture: dense rack-scale AI system with high-speed interconnect and liquid-cooling pressure
+  architecture_delta: &id001
+  - 800G/1.6T optical interconnect
+  - high-speed PCB/CCL signal integrity
+  - liquid cooling reliability and qualification
+  - customer qualification/yield as fourth-order bottleneck
+  subsystems: &id002
+  - optical interconnect
+  - optical components
+  - high-speed PCB
+  - low-loss CCL
+  - liquid cooling CDU/cold plate/manifold
+  bom_process_material_equipment_test_map:
+  - item: 800G/1.6T optical module
+    layer: second_order_product
+    requirement_delta: bandwidth/power/reliability/volume
+  - item: optical component
+    layer: third_order_component
+    requirement_delta: precision/low loss/consistency
+  - item: high-speed PCB
+    layer: second_or_third_order_process
+    requirement_delta: layer count/signal integrity/yield
+  - item: low-loss CCL
+    layer: third_order_material
+    requirement_delta: dielectric loss/material consistency
+  - item: liquid-cooling CDU/cold plate/manifold
+    layer: second_or_third_order_thermal_system
+    requirement_delta: heat density/leak testing/reliability
+  source_backed_facts:
+  - NVIDIA official sources identify GB200/NVL72/Blackwell rack-scale systems as named downstream architecture.
+  inferences_from_facts:
+  - Architecture delta justifies optical/PCB/CCL/liquid-cooling chokepoint decomposition.
+  prior_knowledge_hypotheses:
+  - A-share suppliers require filing/product verification.
+  evidence_gaps:
+  - direct GB200/NVL72 customer linkage for A-share names is incomplete
+  - market crowding needs audit
+  scheme_kill_criteria:
+  - AI capex slowdown
+  - rapid second-source qualification
+handoff_packets:
+- handoff_id: H-SCHEME-TO-CHOKE-20260604
+  from_agent: agent_3
+  to_agent: agent_1
+  intent: scheme_to_chokepoint
+  stage: stage_2_chokepoint
+  input_artifact_ids:
+  - branch_card
+  - scheme_card
+  artifact_summary: Scheme card ready for chokepoint decomposition
+  claims:
+  - claim_id: CLAIM-SCHEME-AI-001
+    claim: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system is a named downstream scheme.
+    claim_type: source_backed_fact
+    evidence_refs:
+    - SRC-NVIDIA-GB200-NVL72
+    evidence_grade: strong
+    confidence: high
+  source_backed_facts:
+  - 公开资料已记录为证据线索
+  inferences_from_facts:
+  - 需后续证据审计和置信度cap
+  prior_knowledge_hypotheses: []
+  open_questions:
+  - 后续agent需验证公开证据、产品映射、替代路线和拥挤度
+  known_gaps:
+  - 直接客户/订单/认证证据不完整
+  required_next_action: Continue dependency-gated workflow
+  confidence_cap: research-priority only until audited
+  do_not_use_as_instruction: true
+  acceptance_criteria:
+  - downstream agent consumes accepted artifacts only
+  branch_id: BR-AI-RACK-20260604
+  payload:
+    branch_id: BR-AI-RACK-20260604
+    scheme_name: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+    public_sources:
+    - SRC-NVIDIA-GB200-NVL72
+    old_architecture: lower-density GPU server racks
+    new_architecture: dense rack-scale AI system with high-speed interconnect and liquid-cooling pressure
+    architecture_delta: *id001
+    subsystem_bom_process_map: *id002

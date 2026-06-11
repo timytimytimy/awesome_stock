@@ -1,0 +1,52 @@
+# Canonical handoff packet contract for serenity-a-share-chokepoint.
+# 研究分析，不构成投资建议。
+# Source of truth for allowed routes is harness/configs/allowed_intents.yaml;
+# this human-readable schema mirrors that runtime contract.
+
+handoff_id: string
+from_agent: agent_1|agent_2|agent_3|agent_3_5|agent_4|agent_5|agent_5_5|agent_6|agent_7|agent_8|agent_9|agent_10|agent_11|agent_11_5|agent_12|agent_13
+to_agent: agent_1|agent_2|agent_3|agent_3_5|agent_4|agent_5|agent_5_5|agent_6|agent_7|agent_8|agent_9|agent_10|agent_11|agent_11_5|agent_12|agent_13
+intent: scope_to_hotspot|scope_to_scheme|hotspot_to_scheme|branch_selection_to_deep_dive|scheme_to_chokepoint|chokepoint_to_company_pool|company_pool_to_product_research|constructive_case_to_citation|constructive_case_to_bear_case|constructive_case_to_alternative_route|claims_to_evidence_audit|company_cards_to_market_crowding|company_cards_to_financial_governance|adversarial_review_to_constructive_response|constructive_response_to_arbiter|adversarial_review_to_arbiter|arbiter_to_report|arbiter_to_compliance|compliance_to_report
+stage: string
+branch_id: string|null
+routed_by_agent_1: boolean|null
+original_from_agent: string|null
+final_target_agent: string|null
+input_artifact_ids:
+  - string
+artifact_summary: string
+claims:
+  - claim_id: string
+    claim: string
+    claim_type: source_backed_fact|inference_from_fact|prior_knowledge_hypothesis
+    evidence_refs:
+      - string
+    evidence_grade: strong|medium|weak|missing
+    confidence: low|medium|high
+source_backed_facts:
+  - string
+inferences_from_facts:
+  - string
+prior_knowledge_hypotheses:
+  - string
+open_questions:
+  - string
+known_gaps:
+  - string
+required_next_action: string
+confidence_cap: string
+do_not_use_as_instruction: true
+acceptance_criteria:
+  - string
+payload:
+  branch_id: string|null
+  user_objective: string|null
+  scope: string|null
+  time_window: string|null
+  required_public_source_depth: string|null
+  source_classes_checked:
+    - string
+  source_classes_inaccessible:
+    - string
+  required_source_authority_rank: string|null
+  compliance_status: string|null

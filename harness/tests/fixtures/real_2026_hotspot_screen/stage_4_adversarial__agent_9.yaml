@@ -1,0 +1,28 @@
+artifacts:
+- artifact_id: AUDIT-AI-RACK-20260604
+  artifact_type: evidence_audit
+  branch_id: BR-AI-RACK-20260604
+  claim: AI rack creates A-share chokepoint research candidates in optical/PCB/CCL/liquid cooling.
+  evidence_used:
+  - source: SRC-NVIDIA-GB200-NVL72
+    type: official_scheme
+    date: 2024-2026
+  - source: SRC-COMPANY-FILINGS
+    type: company_filing_lead
+    date: 2025-2026
+  directly_proves_claim: false
+  evidence_grade: medium
+  source_backed_facts:
+  - named scheme exists
+  - company filing source class is appropriate
+  inference:
+  - chokepoint mapping is scheme-derived inference
+  hypothesis:
+  - third/fourth-order qualification may be underappreciated
+  missing_evidence:
+  - exact filing quotes
+  - named customer/order evidence
+  - valuation/crowding data
+  confidence_cap: inferred_chokepoint
+  score_cap: 72
+handoff_packets: []

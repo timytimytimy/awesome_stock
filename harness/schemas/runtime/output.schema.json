@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "artifacts": {
+      "type": "array"
+    },
+    "artifact": {
+      "type": "object"
+    },
+    "handoff_packets": {
+      "type": "array"
+    },
+    "handoff_packet": {
+      "type": "object"
+    }
+  }
+}

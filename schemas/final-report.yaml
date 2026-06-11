@@ -1,0 +1,31 @@
+# 研究分析，不构成投资建议。
+run_metadata:
+  mode: full_debate|fast_scan|single_company_deep_dive
+  date: string
+  scope: string
+named_downstream_schemes:
+  - scheme.yaml
+chokepoints:
+  - chokepoint.yaml
+company_products:
+  - company-product.yaml
+debate_table:
+  - debate.yaml
+evidence_audits:
+  - evidence-audit.yaml
+scores:
+  - score.yaml
+valuation_crowding_risks:
+  - string
+financial_governance_risks:
+  - string
+tracking_indicators:
+  three_months:
+    - string
+  six_months:
+    - string
+  twelve_months:
+    - string
+next_research_plan:
+  - string
+disclaimer: 研究分析，不构成投资建议。

@@ -1,0 +1,22 @@
+# 研究分析，不构成投资建议。
+company: string
+ticker: string
+named_scheme: string
+scheme_derived_chokepoint: string
+raw_score: integer
+evidence_cap_score: integer
+final_score: integer
+research_tier: priority|candidate|lead|archive|rejected
+cap_reasons:
+  - string
+bull_points:
+  - string
+bear_points:
+  - string
+alternative_route_risks:
+  - string
+evidence_gaps:
+  - string
+kill_criteria:
+  - string
+watchlist_action: add|keep|upgrade|downgrade|remove|archive

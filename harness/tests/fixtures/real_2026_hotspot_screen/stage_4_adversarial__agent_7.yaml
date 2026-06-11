@@ -1,0 +1,10 @@
+artifacts:
+- artifact_id: BEAR-AI-RACK-20260604
+  artifact_type: bear_case
+  branch_id: BR-AI-RACK-20260604
+  summary: Demand timing, customer qualification, AI capex and market pricing may weaken the thesis.
+  kill_criteria:
+  - no filing improvement
+  - margin compression
+  - AI capex cuts
+handoff_packets: []

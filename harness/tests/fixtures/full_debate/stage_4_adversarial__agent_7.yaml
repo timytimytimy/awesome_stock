@@ -1,0 +1,7 @@
+artifacts:
+  - artifact_id: BEAR-001
+    artifact_type: bear_case
+    branch_id: BR-001
+    summary: Demand timing and customer qualification may be slower than thesis.
+    kill_criteria: [No customer qualification within 12 months]
+handoff_packets: []

@@ -1,0 +1,146 @@
+artifacts:
+- artifact_id: LEDGER-AI-RACK-20260604
+  artifact_type: evidence_ledger
+  branch_id: BR-AI-RACK-20260604
+  ledger_entries:
+  - claim_id: CLAIM-POLICY-AI-001
+    branch_id: BR-AI-RACK-20260604
+    company: ''
+    claim_text: Official policy supports AI/future-industry scouting.
+    claim_type: source_backed_fact
+    source_id: SRC-GOV-WORK-2026
+    source_authority_rank: A0
+    quote_or_table_field: Official policy supports AI/future-industry scouting.
+    url_or_path: https://www.gov.cn/
+    retrieved_at: '2026-06-04'
+    supports:
+    - policy_hotspot
+    confidence_before_audit: medium
+    confidence_after_audit: pending
+    auditor_notes: []
+  - claim_id: CLAIM-SCHEME-AI-001
+    branch_id: BR-AI-RACK-20260604
+    company: ''
+    claim_text: NVIDIA official page names GB200 NVL72 / Blackwell rack-scale system.
+    claim_type: source_backed_fact
+    source_id: SRC-NVIDIA-GB200-NVL72
+    source_authority_rank: A1
+    quote_or_table_field: NVIDIA official page names GB200 NVL72 / Blackwell rack-scale system.
+    url_or_path: https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+    retrieved_at: '2026-06-04'
+    supports:
+    - scheme_or_mapping
+    confidence_before_audit: high
+    confidence_after_audit: pending
+    auditor_notes: []
+  - claim_id: CLAIM-CHOKE-OPTICAL-001
+    branch_id: BR-AI-RACK-20260604
+    company: ''
+    claim_text: Scheme-derived optical bandwidth requirement plus filing leads.
+    claim_type: inference_from_fact
+    source_id: SRC-NVIDIA-GB200-NVL72
+    source_authority_rank: A1
+    quote_or_table_field: Scheme-derived optical bandwidth requirement plus filing leads.
+    url_or_path: https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+    retrieved_at: '2026-06-04'
+    supports:
+    - scheme_or_mapping
+    confidence_before_audit: medium
+    confidence_after_audit: pending
+    auditor_notes: []
+  - claim_id: CLAIM-CHOKE-PCB-001
+    branch_id: BR-AI-RACK-20260604
+    company: ''
+    claim_text: Scheme-derived signal-integrity requirement plus filing leads.
+    claim_type: inference_from_fact
+    source_id: SRC-NVIDIA-GB200-NVL72
+    source_authority_rank: A1
+    quote_or_table_field: Scheme-derived signal-integrity requirement plus filing leads.
+    url_or_path: https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+    retrieved_at: '2026-06-04'
+    supports:
+    - scheme_or_mapping
+    confidence_before_audit: medium
+    confidence_after_audit: pending
+    auditor_notes: []
+  - claim_id: CLAIM-CHOKE-COOLING-001
+    branch_id: BR-AI-RACK-20260604
+    company: ''
+    claim_text: Scheme-derived thermal-density requirement; needs direct order proof.
+    claim_type: inference_from_fact
+    source_id: SRC-NVIDIA-GB200-NVL72
+    source_authority_rank: A1
+    quote_or_table_field: Scheme-derived thermal-density requirement; needs direct order proof.
+    url_or_path: https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+    retrieved_at: '2026-06-04'
+    supports:
+    - scheme_or_mapping
+    confidence_before_audit: low
+    confidence_after_audit: pending
+    auditor_notes: []
+  - claim_id: CLAIM-PRODUCT-OPTICAL-001
+    branch_id: BR-AI-RACK-20260604
+    company: ''
+    claim_text: Company filing leads for optical products.
+    claim_type: inference_from_fact
+    source_id: SRC-COMPANY-FILINGS-OPTICAL
+    source_authority_rank: A1
+    quote_or_table_field: Company filing leads for optical products.
+    url_or_path: https://www.cninfo.com.cn/
+    retrieved_at: '2026-06-04'
+    supports:
+    - scheme_or_mapping
+    confidence_before_audit: medium
+    confidence_after_audit: pending
+    auditor_notes: []
+  - claim_id: CLAIM-PRODUCT-PCB-001
+    branch_id: BR-AI-RACK-20260604
+    company: ''
+    claim_text: Company filing leads for PCB/CCL products.
+    claim_type: inference_from_fact
+    source_id: SRC-COMPANY-FILINGS-PCB
+    source_authority_rank: A1
+    quote_or_table_field: Company filing leads for PCB/CCL products.
+    url_or_path: https://www.cninfo.com.cn/
+    retrieved_at: '2026-06-04'
+    supports:
+    - scheme_or_mapping
+    confidence_before_audit: medium
+    confidence_after_audit: pending
+    auditor_notes: []
+  - claim_id: CLAIM-PRODUCT-COOLING-001
+    branch_id: BR-AI-RACK-20260604
+    company: ''
+    claim_text: Company filing leads for cooling products; weak until direct proof.
+    claim_type: inference_from_fact
+    source_id: SRC-COMPANY-FILINGS-COOLING
+    source_authority_rank: A1
+    quote_or_table_field: Company filing leads for cooling products; weak until direct proof.
+    url_or_path: https://www.cninfo.com.cn/
+    retrieved_at: '2026-06-04'
+    supports:
+    - scheme_or_mapping
+    confidence_before_audit: low
+    confidence_after_audit: pending
+    auditor_notes: []
+- artifact_id: SOURCE-DIGEST-AI-RACK-20260604
+  artifact_type: source_digest
+  branch_id: BR-AI-RACK-20260604
+  top_5_source_backed_facts:
+  - policy supports AI direction
+  - NVIDIA source supplies named scheme
+  - company filings are preferred product source
+  - market expectation cannot alone validate products
+  - customer/order evidence is key gap
+  top_5_gaps:
+  - exact filing quotes
+  - direct customer/order evidence
+  - current valuation/crowding
+  - direct GB200 supplier proof
+  - robot/low-altitude separate deep dives
+  do_not_carry_forward:
+  - KOL-only claims
+  - price-move-only upgrades
+  - broad AI theme without scheme
+  - concept labels without product evidence
+handoff_packets: []

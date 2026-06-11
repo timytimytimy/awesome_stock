@@ -1,0 +1,6 @@
+artifacts:
+- artifact_id: MARKET-AI-RACK-20260604
+  artifact_type: market_crowding
+  branch_id: BR-AI-RACK-20260604
+  summary: AI infrastructure is consensus; optical is crowded, PCB/CCL may have better evidence-to-crowding balance, liquid cooling proof is weaker.
+handoff_packets: []

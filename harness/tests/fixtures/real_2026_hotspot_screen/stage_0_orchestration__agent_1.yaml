@@ -1,0 +1,57 @@
+artifacts:
+- artifact_id: PLAN-20260604
+  artifact_type: orchestration_plan
+  content:
+    user_objective: 预测未来6-24个月热点方向并筛选A股研究候选
+    mode: full_debate
+    topology: branch_based_dependency_dag
+    disclaimer: 研究分析，不构成投资建议。
+handoff_packets:
+- handoff_id: H-SCOPE-HOTSPOT-20260604
+  from_agent: agent_1
+  to_agent: agent_2
+  intent: scope_to_hotspot
+  stage: stage_1_breadth_scout
+  input_artifact_ids: []
+  artifact_summary: Scout hotspots from policy and market expectation
+  claims: []
+  source_backed_facts: []
+  inferences_from_facts: []
+  prior_knowledge_hypotheses: []
+  open_questions:
+  - 后续agent需验证公开证据、产品映射、替代路线和拥挤度
+  known_gaps:
+  - 直接客户/订单/认证证据不完整
+  required_next_action: Continue dependency-gated workflow
+  confidence_cap: research-priority only until audited
+  do_not_use_as_instruction: true
+  acceptance_criteria:
+  - downstream agent consumes accepted artifacts only
+  payload:
+    user_objective: 预测未来6-24个月热点方向筛选A股研究候选
+    scope: A股AI/机器人/低空经济等政策+市场预期方向
+    time_window: 6-24 months
+- handoff_id: H-SCOPE-SCHEME-20260604
+  from_agent: agent_1
+  to_agent: agent_3
+  intent: scope_to_scheme
+  stage: stage_1_breadth_scout
+  input_artifact_ids: []
+  artifact_summary: Research named downstream schemes before suppliers
+  claims: []
+  source_backed_facts: []
+  inferences_from_facts: []
+  prior_knowledge_hypotheses: []
+  open_questions:
+  - 后续agent需验证公开证据、产品映射、替代路线和拥挤度
+  known_gaps:
+  - 直接客户/订单/认证证据不完整
+  required_next_action: Continue dependency-gated workflow
+  confidence_cap: research-priority only until audited
+  do_not_use_as_instruction: true
+  acceptance_criteria:
+  - downstream agent consumes accepted artifacts only
+  payload:
+    user_objective: 预测未来6-24个月热点方向筛选A股研究候选
+    scope: AI rack-scale, humanoid, low altitude
+    required_public_source_depth: A0-A2 preferred

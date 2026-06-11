@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "required": [
+    "branch_id",
+    "theme",
+    "time_window",
+    "named_downstream_scheme",
+    "status",
+    "confidence_cap"
+  ],
+  "properties": {
+    "branch_id": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "string"
+    },
+    "time_window": {
+      "type": "string"
+    },
+    "named_downstream_scheme": {
+      "type": [
+        "object",
+        "string",
+        "array"
+      ]
+    },
+    "scheme_public_sources": {
+      "type": "array"
+    },
+    "selected_reason": {
+      "type": "array"
+    },
+    "rejected_reason_if_not_selected": {
+      "type": "array"
+    },
+    "max_depth_budget": {
+      "type": [
+        "object",
+        "array",
+        "string"
+      ]
+    },
+    "status": {
+      "type": "string"
+    },
+    "confidence_cap": {
+      "type": [
+        "string",
+        "number"
+      ]
+    }
+  }
+}

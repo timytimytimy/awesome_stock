@@ -1,0 +1,61 @@
+mode: full_debate
+topology: branch_based_dependency_dag
+stages:
+  - id: stage_0_orchestration
+    agents: [agent_1]
+    requires: []
+    parallel: false
+  - id: stage_1_breadth_scout
+    agents: [agent_2, agent_3]
+    requires:
+      any_accepted_intents: [scope_to_hotspot, scope_to_scheme]
+    parallel: true
+  - id: stage_1b_branch_selection
+    agents: [agent_3_5]
+    requires:
+      artifacts: [branch_card]
+    parallel: false
+  - id: stage_2_chokepoint
+    agents: [agent_6]
+    requires:
+      accepted_intents: [scheme_to_chokepoint]
+      artifacts: [branch_card, scheme_card]
+    parallel: false
+  - id: stage_3_company_pool
+    agents: [agent_4]
+    requires:
+      accepted_intents: [chokepoint_to_company_pool]
+      artifacts: [branch_card, chokepoint_card]
+    parallel: false
+  - id: stage_3b_product_research
+    agents: [agent_5]
+    requires:
+      accepted_intents: [company_pool_to_product_research]
+      artifacts: [branch_card, company_pool, chokepoint_card]
+    parallel: false
+  - id: stage_3c_source_citation
+    agents: [agent_5_5]
+    requires:
+      accepted_intents: [constructive_case_to_citation]
+      artifacts: [branch_card, scheme_card, chokepoint_card, company_product_card]
+    parallel: false
+  - id: stage_4_adversarial
+    agents: [agent_7, agent_8, agent_9, agent_10, agent_11]
+    requires:
+      artifacts: [branch_card, scheme_card, chokepoint_card, company_product_card, evidence_ledger]
+    parallel: true
+  - id: stage_4b_constructive_response
+    agents: [agent_11_5]
+    requires:
+      artifacts: [bear_case, alternative_route, evidence_audit, market_crowding, financial_governance]
+    parallel: false
+  - id: stage_5_arbiter
+    agents: [agent_12]
+    requires:
+      artifacts: [branch_card, scheme_card, chokepoint_card, company_product_card, evidence_ledger, bear_case, alternative_route, evidence_audit, market_crowding, financial_governance, constructive_response]
+    parallel: false
+  - id: stage_6_compliance
+    agents: [agent_13]
+    requires:
+      artifacts: [final_report]
+    parallel: false

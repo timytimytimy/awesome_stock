@@ -1,0 +1,32 @@
+hooks:
+  - name: lifecycle_audit
+    enabled: true
+    handler: harness.hooks_builtin.audit_hooks.lifecycle_audit
+    events:
+      - on_run_created
+      - before_task_start
+      - after_task_prompt_built
+      - after_task_output_received
+      - before_handoff_validate
+      - after_handoff_validate
+      - before_artifact_validate
+      - after_artifact_validate
+      - after_claim_ingested
+      - after_evidence_ingested
+      - before_final_report_gate
+      - after_final_report_gate
+      - on_run_complete
+      - on_run_blocked
+      - on_run_repair_requested
+  - name: auto_dashboard
+    enabled: true
+    handler: harness.hooks_builtin.audit_hooks.auto_dashboard
+    events:
+      - on_run_complete
+      - on_run_blocked
+      - on_run_repair_requested
+  - name: final_report_export
+    enabled: true
+    handler: harness.hooks_builtin.audit_hooks.final_report_export
+    events:
+      - on_run_complete

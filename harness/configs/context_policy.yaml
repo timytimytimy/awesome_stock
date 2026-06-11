@@ -1,0 +1,80 @@
+version: 1
+default:
+  max_handoffs: 6
+  max_artifacts: 8
+  max_chars_per_item: 2500
+  max_total_chars: 18000
+  include_full_artifact_types:
+    - branch_card
+    - branch_plan
+    - source_digest
+    - evidence_audit
+    - compliance_audit
+    - final_report
+  include_digest_only_types:
+    - hotspot_card
+    - scheme_card
+    - scheme_cards
+    - chokepoint_card
+    - chokepoint_cards
+    - company_pool
+    - company_product_card
+    - evidence_ledger
+    - bear_case
+    - alternative_route
+    - market_crowding
+    - financial_governance
+    - constructive_response
+    - debate_issue_table
+  blocked_fields:
+    - raw_html
+    - full_text
+    - transcript
+    - markdown
+    - report_markdown
+    - content_markdown
+  must_include_fields:
+    - artifact_id
+    - artifact_type
+    - branch_id
+    - confidence_cap
+    - evidence_gaps
+    - public_sources
+    - source_authority_rank
+  global_artifact_types:
+    - orchestration_plan
+    - branch_plan
+    - hotspot_card
+    - hotspot_cards
+  source_authority_high: [A0, A1, A2]
+  source_authority_low: [A4, A5]
+  low_authority_confidence_cap: "A4/A5 sources are leads only; do not use them to support high confidence."
+tiers:
+  router:
+    context_mode: routing_manifest
+    max_total_chars: 16000
+  reader:
+    context_mode: source_and_branch_packet
+    max_total_chars: 18000
+  analyzer:
+    context_mode: claim_evidence_packet
+    max_total_chars: 20000
+  writer:
+    context_mode: accepted_digest_packet
+    max_total_chars: 24000
+  compliance:
+    context_mode: compliance_packet
+    max_total_chars: 22000
+agents:
+  agent_6:
+    required_artifact_types: [branch_card, scheme_card]
+  agent_7:
+    required_artifact_types: [branch_card, scheme_card, chokepoint_card, company_product_card]
+  agent_8:
+    required_artifact_types: [branch_card, chokepoint_card, company_product_card]
+  agent_9:
+    required_artifact_types: [evidence_ledger]
+  agent_12:
+    required_artifact_types: [evidence_ledger, evidence_audit, constructive_response, debate_issue_table]
+  agent_13:
+    required_artifact_types: [final_report]

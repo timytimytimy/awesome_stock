@@ -1,0 +1,26 @@
+evidence_strength:
+  strong:
+    - statutory_filing
+    - signed_contract
+    - named_tender
+    - certified_qualification
+    - customer_order
+    - capacity_approval
+    - revenue_linkage
+    - product_manual
+    - official_scheme_document
+  medium:
+    - detailed_ir_record
+    - patent
+    - hiring
+    - conference_material
+    - product_brochure
+    - eia_project_approval
+    - cited_industry_report
+  weak:
+    - vague_hudongyi
+    - kol_social_media
+    - broker_concept_chart
+    - press_release
+    - forum
+    - price_action

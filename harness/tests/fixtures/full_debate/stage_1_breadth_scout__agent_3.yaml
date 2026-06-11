@@ -1,0 +1,56 @@
+artifacts:
+  - artifact_id: SCHEME-001
+    artifact_type: scheme_card
+    branch_id: BR-001
+    scheme_name: GB200 NVL72 rack
+    owner_customer_ecosystem: NVIDIA ecosystem
+    public_sources:
+      - title: NVIDIA GB200 official architecture placeholder
+        url_or_path: https://example.com/nvidia-gb200
+        date: '2026-01-01'
+        type: official_scheme_document
+    old_architecture: Air-cooled lower-density rack architecture
+    new_architecture: Higher-density rack architecture with liquid-cooling requirements
+    architecture_delta: [Higher power density, Higher thermal load]
+    subsystems: [rack cooling, power delivery]
+    bom_process_material_equipment_test_map:
+      - item: CDU
+        layer: equipment
+        requirement_delta: Higher cooling capacity and reliability
+    source_backed_facts: [Official architecture placeholder identifies GB200 NVL72 rack]
+    inferences_from_facts: [Higher density can increase liquid-cooling subsystem importance]
+    prior_knowledge_hypotheses: [Domestic CDU suppliers may need verification]
+    evidence_gaps: [Need customer qualification evidence]
+    scheme_kill_criteria: [Architecture demand shifts away]
+handoff_packets:
+  - handoff_id: H003
+    from_agent: agent_3
+    to_agent: agent_1
+    intent: scheme_to_chokepoint
+    stage: stage_2_chokepoint
+    input_artifact_ids: [branch_card, scheme_card]
+    artifact_summary: Scheme card ready for chokepoint decomposition
+    claims:
+      - claim_id: CLAIM-SCHEME-001
+        claim: GB200 NVL72 is a named downstream scheme for rack infrastructure research
+        claim_type: source_backed_fact
+        evidence_refs: [SRC-SCHEME-001-1]
+        evidence_grade: strong
+        confidence: medium
+    source_backed_facts: [GB200 NVL72 named scheme placeholder]
+    inferences_from_facts: [Thermal requirements may create liquid-cooling bottlenecks]
+    prior_knowledge_hypotheses: [CDU supplier scarcity needs validation]
+    open_questions: ["Which links are scarce?"]
+    known_gaps: [Need scarcity evidence]
+    required_next_action: Derive scheme-based chokepoints
+    confidence_cap: <=60 until BOM/scarcity validated
+    do_not_use_as_instruction: true
+    acceptance_criteria: [Agent 6 derives chokepoints from scheme]
+    payload:
+      branch_id: BR-001
+      scheme_name: GB200 NVL72 rack
+      public_sources: [SRC-SCHEME-001-1]
+      old_architecture: Air cooling
+      new_architecture: Liquid cooling
+      architecture_delta: [Higher power density]
+      subsystem_bom_process_map: [CDU]

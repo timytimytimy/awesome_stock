@@ -1,0 +1,92 @@
+artifacts:
+- artifact_id: CHOKE-AI-RACK-20260604
+  artifact_type: chokepoint_card
+  branch_id: BR-AI-RACK-20260604
+  downstream_scheme: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+  scheme_requirement_creating_scarcity: higher bandwidth, signal integrity, thermal density and qualification requirements
+  chain:
+    first_order: AI rack-scale system
+    second_order: 800G/1.6T optical modules, high-speed PCB, liquid cooling
+    third_order: optical components, low-loss CCL, cold plate/CDU/manifold
+    fourth_order: customer qualification, yield, reliability, capacity ramp
+  bottleneck_mechanism:
+  - bandwidth
+  - signal_integrity
+  - thermal_density
+  - qualification_cycle
+  - yield_and_reliability
+  why_old_solution_is_insufficient: lower-density racks do not address dense Blackwell requirements
+  scarcity_evidence:
+  - official scheme supports higher requirements; company-level scarcity still needs filings
+  substitute_second_source_risk:
+  - second sources and standardization may reduce scarcity
+  mapped_a_share_companies:
+  - 中际旭创
+  - 新易盛
+  - 天孚通信
+  - 胜宏科技
+  - 沪电股份
+  - 生益科技
+  - 英维克
+  - 高澜股份
+  - 申菱环境
+  status: inferred
+  confidence: medium
+  what_would_disprove:
+  - broad second-source qualification
+  - candidate filings fail to show product/revenue proof
+handoff_packets:
+- handoff_id: H-CHOKE-TO-POOL-20260604
+  from_agent: agent_6
+  to_agent: agent_1
+  intent: chokepoint_to_company_pool
+  stage: stage_3_company_pool
+  input_artifact_ids:
+  - branch_card
+  - chokepoint_card
+  artifact_summary: Chokepoints ready for company pool
+  claims:
+  - claim_id: CLAIM-CHOKE-OPTICAL-001
+    claim: 800G/1.6T optical modules/components are second/third-order chokepoint candidates.
+    claim_type: inference_from_fact
+    evidence_refs:
+    - SRC-NVIDIA-GB200-NVL72
+    - SRC-COMPANY-FILINGS-OPTICAL
+    evidence_grade: medium
+    confidence: medium
+  - claim_id: CLAIM-CHOKE-PCB-001
+    claim: High-speed PCB and low-loss CCL are second/third-order chokepoint candidates.
+    claim_type: inference_from_fact
+    evidence_refs:
+    - SRC-NVIDIA-GB200-NVL72
+    - SRC-COMPANY-FILINGS-PCB
+    evidence_grade: medium
+    confidence: medium
+  - claim_id: CLAIM-CHOKE-COOLING-001
+    claim: Liquid cooling and reliability qualification are second/third/fourth-order chokepoint candidates but need direct proof.
+    claim_type: inference_from_fact
+    evidence_refs:
+    - SRC-NVIDIA-GB200-NVL72
+    - SRC-COMPANY-FILINGS-COOLING
+    evidence_grade: weak
+    confidence: low
+  source_backed_facts:
+  - 公开资料已记录为证据线索
+  inferences_from_facts:
+  - 需后续证据审计和置信度cap
+  prior_knowledge_hypotheses: []
+  open_questions:
+  - 后续agent需验证公开证据、产品映射、替代路线和拥挤度
+  known_gaps:
+  - 直接客户/订单/认证证据不完整
+  required_next_action: Continue dependency-gated workflow
+  confidence_cap: research-priority only until audited
+  do_not_use_as_instruction: true
+  acceptance_criteria:
+  - downstream agent consumes accepted artifacts only
+  branch_id: BR-AI-RACK-20260604
+  payload:
+    branch_id: BR-AI-RACK-20260604
+    downstream_scheme: NVIDIA GB200 NVL72 / Blackwell rack-scale AI system
+    bottleneck_mechanism: bandwidth/signal-integrity/thermal-density plus qualification/yield
+    required_company_product_evidence: filings, product pages, customer/capacity/revenue evidence
